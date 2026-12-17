@@ -1,0 +1,9 @@
+.wrapper {
+  --px-mn: 1rem;
+  --px-mx: 5rem;
+
+  background: rgb(11, 11, 11);
+  --wrapper-px: calc(
+    var(--px-mn) + var(--vw-progress) * (var(--px-mx)-var(--px-mn))
+  );
+}

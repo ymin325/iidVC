@@ -1,0 +1,684 @@
+:root {
+  --bg: #000;
+  --cream: #faf7ef;
+  --lime: #9eff00;
+  --gray: #777a80;
+  --pad: clamp(20px, 3.9vw, 56px);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: Inter, "Noto Sans KR", sans-serif;
+}
+p,
+h1,
+h2 {
+  margin: 0;
+}
+.poster {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 18px var(--pad) 24px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto auto auto auto auto;
+  column-gap: clamp(12px, 1.7vw, 24px);
+}
+.topline {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gray);
+  padding-bottom: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.square-tag,
+.vertical-tag {
+  display: none;
+}
+.hero {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 16px;
+  position: relative;
+  min-height: clamp(390px, 32vw, 460px);
+  padding-top: clamp(36px, 5vw, 66px);
+}
+.headline {
+  grid-column: 1/9;
+  grid-row: 1/3;
+  align-self: start;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.91;
+  white-space: nowrap;
+  z-index: 1;
+}
+.headline span {
+  display: block;
+}
+.next {
+  font-size: clamp(88px, 12.85vw, 185px);
+}
+.move {
+  font-size: clamp(100px, 15.2vw, 219px);
+  color: var(--lime);
+  padding-left: clamp(0px, 3.8vw, 55px);
+}
+.art {
+  grid-column: 9/-1;
+  grid-row: 1/3;
+  justify-self: end;
+  align-self: start;
+  width: 100%;
+  max-width: 438px;
+  aspect-ratio: 438/330;
+  display: grid;
+  grid-template-columns: 63% 37%;
+  grid-template-rows: 55% 45%;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+}
+.art-tile {
+  position: relative;
+  overflow: hidden;
+}
+.tile-one,
+.tile-four {
+  background: var(--lime);
+}
+.tile-two,
+.tile-three {
+  background: var(--bg);
+}
+.big-o {
+  position: absolute;
+  display: block;
+  font-size: calc(clamp(250px, 32.55vw, 469px));
+  font-family: Inter, sans-serif;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.09em;
+  top: -34%;
+  left: 30%;
+  color: var(--cream);
+}
+.tile-two .big-o,
+.tile-four .big-o {
+  left: -119%;
+}
+.tile-two .big-o,
+.tile-three .big-o {
+  color: var(--lime);
+}
+.tile-three .big-o,
+.tile-four .big-o {
+  top: -156%;
+}
+.tile-three {
+  background-image:
+    linear-gradient(to right, rgba(119, 122, 128, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(119, 122, 128, 0.2) 1px, transparent 1px);
+  background-size: 9.1% 16.67%;
+}
+.english-title {
+  grid-column: 9/-1;
+  grid-row: 3;
+  align-self: end;
+  font-size: 11px;
+  line-height: 1.36;
+  letter-spacing: 0.05em;
+  padding-top: 10px;
+}
+.intro {
+  grid-column: 1/9;
+  padding: 10px 0 34px;
+  align-self: end;
+}
+.intro h2 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.intro p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.details {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 5fr 3.1fr 4fr;
+  gap: clamp(14px, 2vw, 32px);
+  align-items: start;
+  margin-top: 14px;
+  padding-top: 18px;
+  position: relative;
+}
+.details:before,
+.description:before,
+.partners:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--gray);
+}
+.details:before {
+  width: 35%;
+}
+.details:after,
+.description:after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 22px;
+  height: 3px;
+  background: var(--lime);
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.label {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  font-weight: 500;
+}
+.detail p {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.date strong {
+  font-size: clamp(24px, 3.05vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  font-weight: 900;
+}
+.weekday {
+  font-size: 11px;
+  color: var(--lime);
+  font-weight: 500;
+}
+.description {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  position: relative;
+  margin-top: 20px;
+  padding-top: 26px;
+  padding-bottom: 18px;
+}
+.description:before {
+  width: 18%;
+}
+.paragraph {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+}
+.paragraph p {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.partners {
+  grid-column: 1/-1;
+  position: relative;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.partner-names {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+.partner-names span:last-child {
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+}
+.end-square {
+  position: absolute;
+  right: 0;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  background: var(--lime);
+}
+/* Tablet: 2-column editorial composition */
+@media (max-width: 1000px) {
+  :root {
+    --pad: 36px;
+  }
+  .poster {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    padding-bottom: 20px;
+  }
+  .wide-tag,
+  .vertical-tag {
+    display: none;
+  }
+  .square-tag {
+    display: inline;
+  }
+  .hero {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    min-height: 265px;
+    padding-top: 50px;
+    gap: 0 12px;
+  }
+  .headline {
+    grid-column: 1/6;
+    grid-row: 1/3;
+  }
+  .next {
+    font-size: clamp(72px, 11.6vw, 112px);
+  }
+  .move {
+    font-size: clamp(78px, 12.8vw, 124px);
+    padding-left: 0;
+  }
+  .art {
+    grid-column: 6/-1;
+    grid-row: 1/3;
+    width: 100%;
+    max-width: 276px;
+    aspect-ratio: 276/229;
+  }
+  .big-o {
+    font-size: clamp(180px, 31vw, 285px);
+  }
+  .english-title {
+    grid-column: 6/-1;
+    grid-row: 3;
+    font-size: 9px;
+  }
+  .intro {
+    grid-column: 1/6;
+    padding: 8px 0 26px;
+  }
+  .intro h2 {
+    font-size: 16px;
+  }
+  .intro p {
+    font-size: 12px;
+  }
+  .details {
+    grid-column: 1/5;
+    grid-row: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  .details:before {
+    width: 65%;
+  }
+  .date strong {
+    font-size: clamp(24px, 4vw, 35px);
+  }
+  .description {
+    grid-column: 5/-1;
+    grid-row: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  .description:before,
+  .description:after {
+    display: none;
+  }
+  .paragraph {
+    gap: 6px;
+  }
+  .paragraph p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .partners {
+    grid-row: 5;
+    margin-top: 20px;
+  }
+  .detail p {
+    font-size: 12px;
+  }
+}
+/* Mobile: one-column stack with scrolling content */
+@media (max-width: 600px) {
+  :root {
+    --pad: 20px;
+  }
+  .poster {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    gap: 0;
+    padding-top: 18px;
+    padding-bottom: 28px;
+    min-height: 100vh;
+  }
+  .wide-tag,
+  .square-tag {
+    display: none;
+  }
+  .vertical-tag {
+    display: inline;
+  }
+  .topline {
+    font-size: 9px;
+    padding-bottom: 10px;
+  }
+  .hero {
+    grid-column: 1;
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 27px;
+    gap: 0;
+  }
+  .headline {
+    align-self: stretch;
+    letter-spacing: -0.05em;
+  }
+  .next {
+    font-size: clamp(70px, 21vw, 95px);
+  }
+  .move {
+    font-size: clamp(75px, 23vw, 106px);
+    padding-left: 0;
+  }
+  .art {
+    align-self: flex-end;
+    width: min(79%, 263px);
+    max-width: 263px;
+    aspect-ratio: 263/136;
+    margin-top: 22px;
+  }
+  .big-o {
+    font-size: clamp(175px, 50vw, 244px);
+    top: -38%;
+    left: 42%;
+  }
+  .tile-two .big-o,
+  .tile-four .big-o {
+    left: -64%;
+  }
+  .tile-three .big-o,
+  .tile-four .big-o {
+    top: -154%;
+  }
+  .english-title {
+    align-self: flex-start;
+    font-size: 10px;
+    margin-top: 28px;
+    line-height: 1.4;
+  }
+  .intro {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 18px 0 22px;
+  }
+  .intro h2 {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .intro p {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .details {
+    grid-column: 1;
+    grid-row: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 0;
+    padding-top: 20px;
+  }
+  .details:before {
+    width: 35%;
+  }
+  .date strong {
+    font-size: clamp(26px, 7.5vw, 34px);
+  }
+  .detail p {
+    font-size: 12px;
+  }
+  .description {
+    grid-column: 1;
+    grid-row: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin-top: 35px;
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
+  .description:before,
+  .description:after {
+    display: block;
+  }
+  .description:before {
+    width: 26%;
+  }
+  .paragraph p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .partners {
+    grid-column: 1;
+    grid-row: 6;
+    margin-top: 15px;
+    padding-top: 20px;
+  }
+  .partner-names {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    font-size: 12px;
+  }
+  .end-square {
+    top: 20px;
+  }
+}
+
+/* Refined responsive composition based on the tablet and mobile Figma frames */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .poster {
+    grid-template-rows: auto auto auto auto auto;
+  }
+  .hero {
+    min-height: 305px;
+    padding-top: 50px;
+  }
+  .art {
+    width: min(100%, 276px);
+  }
+  .intro {
+    padding-bottom: 36px;
+  }
+  .details {
+    gap: 14px;
+  }
+  .description {
+    padding-left: 12px;
+  }
+  .partners {
+    margin-top: 25px;
+  }
+}
+@media (max-width: 600px) {
+  .poster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 0;
+  }
+  .topline {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  /* Display contents promotes the hero children into the poster grid,
+     allowing a genuine mobile-only change in reading order. */
+  .hero {
+    display: contents;
+  }
+  .headline {
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: 30px;
+  }
+  .next {
+    font-size: clamp(66px, 19.7vw, 83px);
+  }
+  .move {
+    font-size: clamp(73px, 23.4vw, 95px);
+  }
+  .art {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    width: min(79%, 263px);
+    margin-top: 26px;
+  }
+  .intro {
+    grid-column: 1;
+    grid-row: 4;
+    padding: 26px 0 0;
+  }
+  .intro h2 {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .intro p {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .english-title {
+    grid-column: 1;
+    grid-row: 5;
+    justify-self: start;
+    margin-top: 24px;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .details {
+    grid-column: 1;
+    grid-row: 6;
+    margin-top: 46px;
+    padding-top: 19px;
+    gap: 20px;
+  }
+  .date strong {
+    font-size: clamp(25px, 7.5vw, 34px);
+  }
+  .description {
+    grid-column: 1;
+    grid-row: 7;
+    margin-top: 49px;
+    padding-top: 42px;
+    gap: 27px;
+  }
+  .partners {
+    grid-column: 1;
+    grid-row: 8;
+    margin-top: 27px;
+  }
+}
+
+/* Graphic fix: one SVG coordinate system keeps every quadrant perfectly aligned. */
+.art {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 438 / 330;
+  min-width: 0;
+}
+.art-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 600px) {
+  .art {
+    justify-self: center;
+    align-self: center;
+    width: min(79%, 263px);
+    max-width: 263px;
+    aspect-ratio: 438 / 330;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Artwork refinement: fluid size without distorting the O. */
+.art {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 438 / 330;
+  min-width: 0;
+}
+.art-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.art-svg-mobile {
+  display: none;
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .art {
+    aspect-ratio: 438 / 330;
+    width: min(100%, 276px);
+  }
+}
+@media (max-width: 600px) {
+  .art {
+    justify-self: end;
+    align-self: auto;
+    width: min(79%, 263px);
+    max-width: 263px;
+    aspect-ratio: 263 / 136;
+    margin: 26px 0 0 auto;
+  }
+  .art-svg-desktop {
+    display: none;
+  }
+  .art-svg-mobile {
+    display: block;
+  }
+}
